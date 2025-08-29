@@ -1,44 +1,17 @@
-import React, { useState } from 'react';
-import { LoginPage } from './components/LoginPage';
-import { AdminSidebar } from './components/AdminSidebar';
-import { renderPage } from './utils/pageRenderer';
-
-interface User {
-  username: string;
-  role: string;
-}
+import React from 'react';
 
 export default function App() {
-  const [user, setUser] = useState<User | null>(null);
-  const [currentPage, setCurrentPage] = useState('dashboard');
-
-  const handleLogin = (userData: User) => {
-    setUser(userData);
-    setCurrentPage('dashboard');
-  };
-
-  const handleLogout = () => {
-    setUser(null);
-    setCurrentPage('dashboard');
-  };
-
-  if (!user) {
-    return <LoginPage onLogin={handleLogin} />;
-  }
-
   return (
-    <div className="flex h-screen bg-background">
-      <AdminSidebar
-        currentPage={currentPage}
-        onPageChange={setCurrentPage}
-        onLogout={handleLogout}
-        user={user}
-      />
-      <main className="flex-1 overflow-auto">
-        <div className="p-4 md:p-6 pt-16 md:pt-6">
-          {renderPage(currentPage, user)}
+    <div className="min-h-screen bg-gray-100 flex items-center justify-center">
+      <div className="bg-white p-8 rounded-lg shadow-md">
+        <h1 className="text-2xl font-bold text-gray-800 mb-4">Society Management System</h1>
+        <p className="text-gray-600">Application is loading...</p>
+        <div className="mt-4">
+          <button className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">
+            Test Button
+          </button>
         </div>
-      </main>
+      </div>
     </div>
   );
 }
